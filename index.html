@@ -129,6 +129,56 @@
           You haven't added any courses yet. Explore courses and click Start Learning.
         </p>
       </div>
+      <!-- COURSE LEARNING PLAYER -->
+<section class="section course-player-section hidden" id="coursePlayer">
+  <div class="container">
+    <button class="btn btn-outline" id="backToMyCourses" type="button">
+      ← Back to My Courses
+    </button>
+
+    <div class="player-heading">
+      <span class="eyebrow">YOUR CLASSROOM</span>
+      <h2 id="playerCourseTitle">Course Title</h2>
+      <p id="playerCourseDescription"></p>
+    </div>
+
+    <div class="learning-layout">
+      <div class="video-column">
+        <div class="video-wrapper">
+          <iframe
+            id="lessonVideo"
+            src=""
+            title="Course lesson video"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <h3 id="lessonTitle">Lesson title</h3>
+        <p id="lessonDescription"></p>
+
+        <button class="btn btn-primary" id="completeLesson" type="button">
+          Mark Lesson as Complete ✓
+        </button>
+      </div>
+
+      <aside class="lesson-sidebar">
+        <h3>Course Lessons</h3>
+        <div class="player-progress">
+          <div>
+            <span>Course progress</span>
+            <strong id="courseProgressText">0%</strong>
+          </div>
+          <div class="progress-track">
+            <span id="courseProgressBar" style="width:0%"></span>
+          </div>
+        </div>
+        <div id="lessonList"></div>
+      </aside>
+    </div>
+  </div>
+</section>
     </section>
 
     <section class="section" id="courses">

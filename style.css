@@ -968,3 +968,145 @@ a {
   .cta-content { align-items: flex-start; flex-direction: column; }
   .footer-content { flex-direction: column; align-items: flex-start; }
 }
+/* COURSE LEARNING PLAYER */
+.course-player-section {
+  background: #f5f7fc;
+  min-height: 70vh;
+}
+
+.player-heading {
+  margin: 30px 0;
+}
+
+.player-heading h2 {
+  color: var(--navy);
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(25px, 4vw, 36px);
+}
+
+.player-heading p {
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.learning-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(260px, .8fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.video-column,
+.lesson-sidebar {
+  background: white;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #101828;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.video-wrapper iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  position: absolute;
+  inset: 0;
+}
+
+.video-column h3,
+.lesson-sidebar h3 {
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+
+.video-column p {
+  color: var(--muted);
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+
+.lesson-sidebar h3 {
+  margin-bottom: 20px;
+}
+
+.player-progress {
+  background: #f7f8fc;
+  padding: 14px;
+  border-radius: 9px;
+  margin-bottom: 18px;
+}
+
+.player-progress > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.player-progress strong {
+  color: var(--blue);
+}
+
+.lesson-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--border);
+  background: white;
+  padding: 13px;
+  border-radius: 9px;
+  margin-bottom: 9px;
+  color: var(--text);
+  cursor: pointer;
+  transition: .2s;
+}
+
+.lesson-item:hover,
+.lesson-item.active {
+  border-color: var(--blue);
+  background: #f2f5ff;
+}
+
+.lesson-item.completed {
+  border-color: #b7e5ca;
+  background: #f0fbf4;
+}
+
+.lesson-item span {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.lesson-item small {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.course-actions {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 750px) {
+  .learning-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .video-column,
+  .lesson-sidebar {
+    padding: 15px;
+  }
+}

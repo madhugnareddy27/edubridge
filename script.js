@@ -68,6 +68,37 @@ const courses = [
 ];
 
 /* --------------------------------
+   COURSE VIDEO LESSONS
+--------------------------------- */
+
+const courseLessons = {
+  1: [
+    { title: "Python Complete Beginner Course", description: "Learn Python fundamentals.", video: "rfscVS0vtbw" },
+    { title: "Python Functions and Loops", description: "Practise functions and loops.", video: "kqtD5dpn9C8" }
+  ],
+  2: [
+    { title: "HTML and CSS Beginner Course", description: "Build your first website.", video: "a_iQb1lnAEQ" },
+    { title: "JavaScript Full Course", description: "Learn JavaScript fundamentals.", video: "PkZNo7MFNFg" }
+  ],
+  3: [
+    { title: "Data Science Beginner Course", description: "Understand data science basics.", video: "ua-CiDNNj30" }
+  ],
+  4: [
+    { title: "Java Programming Course", description: "Learn Java programming.", video: "A74TOX803D0" }
+  ],
+  5: [
+    { title: "UI UX Design Fundamentals", description: "Learn interface design.", video: "c9Wg6Cb_YlU" }
+  ],
+  6: [
+    { title: "Machine Learning Full Course", description: "Learn machine learning basics.", video: "i_LwzRVP7bg" }
+  ]
+};
+
+const completedLessons = loadData("edubridge_completed_lessons", {});
+let activeCourseId = null;
+let activeLessonIndex = 0;
+
+/* --------------------------------
    LOCAL STORAGE
 --------------------------------- */
 
@@ -272,6 +303,10 @@ function renderMyCourses() {
         </div>
 
         <span class="my-course-status">✓ Added to My Learning</span>
+        <button class="btn btn-primary"
+  data-open-course="${course.id}" type="button">
+  Continue Learning →
+</button>
 
         <button class="remove-course" data-remove-course="${course.id}" type="button">
           Remove Course
@@ -296,10 +331,117 @@ function openMyCourses() {
 }
 
 /* --------------------------------
+   COURSE VIDEO PLAYER
+--------------------------------- */
+
+function openCoursePlayer(courseId) {
+  const course = courses.find(item => item.id === courseId);
+  if (!course) return;
+
+  activeCourseId = courseId;
+  activeLessonIndex = 0;
+
+  document.getElementById("coursePlayer").classList.remove("hidden");
+  document.getElementById("myCourses").classList.add("hidden");
+  document.getElementById("courses").classList.add("hidden");
+
+  document.getElementById("playerCourseTitle").textContent = course.title;
+  document.getElementById("playerCourseDescription").textContent = course.description;
+
+  renderCoursePlayer();
+
+  document.getElementById("coursePlayer").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function renderCoursePlayer() {
+  const lessons = courseLessons[activeCourseId] || [];
+  const lesson = lessons[activeLessonIndex];
+
+  if (!lesson) return;
+
+  document.getElementById("lessonVideo").src =
+    "https://www.youtube.com/embed/" + lesson.video;
+
+  document.getElementById("lessonTitle").textContent = lesson.title;
+  document.getElementById("lessonDescription").textContent = lesson.description;
+
+  const completed = completedLessons[activeCourseId] || [];
+
+  document.getElementById("lessonList").innerHTML = lessons.map((item, index) => `
+    <button class="lesson-item ${index === activeLessonIndex ? "active" : ""} ${completed.includes(index) ? "completed" : ""}"
+      data-lesson-index="${index}" type="button">
+      <span>${completed.includes(index) ? "✓" : "▶"}</span>
+      <span>${escapeHTML(item.title)}
+        <small>${completed.includes(index) ? "Completed" : "Video lesson"}</small>
+      </span>
+    </button>
+  `).join("");
+
+  const percentage = Math.round(
+    (completed.length / lessons.length) * 100
+  );
+
+  document.getElementById("courseProgressText").textContent = percentage + "%";
+  document.getElementById("courseProgressBar").style.width = percentage + "%";
+
+  document.getElementById("completeLesson").textContent =
+    completed.includes(activeLessonIndex)
+      ? "Lesson Completed ✓"
+      : "Mark Lesson as Complete ✓";
+}
+
+document.getElementById("lessonList").addEventListener("click", event => {
+  const button = event.target.closest("[data-lesson-index]");
+  if (!button) return;
+
+  activeLessonIndex = Number(button.dataset.lessonIndex);
+  renderCoursePlayer();
+});
+
+document.getElementById("completeLesson").addEventListener("click", () => {
+  if (activeCourseId === null) return;
+
+  if (!completedLessons[activeCourseId]) {
+    completedLessons[activeCourseId] = [];
+  }
+
+  if (!completedLessons[activeCourseId].includes(activeLessonIndex)) {
+    completedLessons[activeCourseId].push(activeLessonIndex);
+
+    localStorage.setItem(
+      "edubridge_completed_lessons",
+      JSON.stringify(completedLessons)
+    );
+
+    addActivity("Completed a lesson in " +
+      courses.find(item => item.id === activeCourseId).title);
+  }
+
+  renderCoursePlayer();
+});
+
+document.getElementById("backToMyCourses").addEventListener("click", () => {
+  document.getElementById("coursePlayer").classList.add("hidden");
+  document.getElementById("myCourses").classList.remove("hidden");
+
+  renderMyCourses();
+  document.getElementById("myCourses").scrollIntoView({
+    behavior: "smooth"
+  });
+});
+/* --------------------------------
    COURSE BUTTON ACTIONS
 --------------------------------- */
 
 document.addEventListener("click", function(event) {
+  const openCourseButton = event.target.closest("[data-open-course]");
+
+  if (openCourseButton) {
+    openCoursePlayer(Number(openCourseButton.dataset.openCourse));
+    return;
+  }
   const enrollButton = event.target.closest("[data-enroll]");
   const saveButton = event.target.closest("[data-save]");
   const removeButton = event.target.closest("[data-remove-course]");
